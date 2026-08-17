@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home - My Store
+{% endblock %}
+
+
+{% block content %}
+
+<section>
+
+    <h1 class="products-title">
+        Our Products
+    </h1>
+
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                {% if product.image %}
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                        class="product-image"
+                    >
+
+                {% else %}
+
+                    <div
+                        class="product-image"
+                        style="
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            background:#ddd;
+                        "
+                    >
+                        No Image
+                    </div>
+
+                {% endif %}
+
+
+                <div class="product-content">
+
+                    <h2 class="product-name">
+                        {{ product.name }}
+                    </h2>
+
+
+                    <p class="product-price">
+                        ₹{{ product.price }}
+                    </p>
+
+
+                    <p class="product-description">
+                        {{ product.description|truncatewords:20 }}
+                    </p>
+
+
+                    <a href="{% url 'product_detail' product.id %}">View Details</a>
+
+
+                    <a href="{% url 'add_to_cart' product.id %}" class="btn">
+    Add to Cart
+</a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No products available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

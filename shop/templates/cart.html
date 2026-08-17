@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Your Shopping Cart</h1>
+
+{% if products %}
+
+    <div class="cart-container">
+
+        {% for item in products %}
+
+            <div class="cart-item">
+
+                {% if item.product.image %}
+                    <img
+                        src="{{ item.product.image.url }}"
+                        alt="{{ item.product.name }}"
+                    >
+                {% endif %}
+
+                <div>
+                    <h2>{{ item.product.name }}</h2>
+
+                    <p>Price: ₹{{ item.product.price }}</p>
+
+                    <p>Quantity: {{ item.quantity }}</p>
+
+                    <p>
+                        Subtotal: ₹{{ item.subtotal }}
+                    </p>
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="cart-summary">
+
+        <h2>Cart Total: ₹{{ total }}</h2>
+
+        <a href="{% url 'checkout' %}" class="btn">
+    Proceed to Checkout
+</a>
+
+    </div>
+
+{% else %}
+
+    <h2>Your cart is empty.</h2>
+
+    <a href="{% url 'home' %}">
+        Continue Shopping
+    </a>
+
+{% endif %}
+
+{% endblock %}

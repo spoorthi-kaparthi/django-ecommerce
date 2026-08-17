@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Checkout - My Store
+{% endblock %}
+
+{% block content %}
+
+<div class="checkout-container">
+
+    <h1>Checkout</h1>
+
+    <h2>Order Summary</h2>
+
+    {% for item in products %}
+
+        <div class="product-card">
+
+            <h3>{{ item.product.name }}</h3>
+
+            <p>
+                Price: ₹{{ item.product.price }}
+            </p>
+
+            <p>
+                Quantity: {{ item.quantity }}
+            </p>
+
+            <p>
+                Subtotal: ₹{{ item.subtotal }}
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+
+    <div class="cart-summary">
+
+        <h2>
+            Total: ₹{{ total }}
+        </h2>
+
+    </div>
+
+
+    <h2>Shipping Information</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label for="shipping_address">
+            Shipping Address
+        </label>
+
+        <textarea
+            id="shipping_address"
+            name="shipping_address"
+            rows="5"
+            placeholder="Enter your full shipping address"
+            required
+        ></textarea>
+
+
+        <h2>Payment Method</h2>
+
+        <label>
+            <input
+                type="radio"
+                name="payment_method"
+                value="cod"
+                checked
+            >
+
+            Cash on Delivery
+        </label>
+
+
+        <br><br>
+
+        <button type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

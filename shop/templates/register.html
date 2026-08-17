@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Register - My Store
+{% endblock %}
+
+{% block content %}
+
+<div class="checkout-container">
+
+    <h1>Create Account</h1>
+
+    <p>Create your account to place orders and view your orders.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}
